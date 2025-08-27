@@ -1,0 +1,46 @@
+<div class="task-form-container">
+  <h2>{{ taskToEdit ? 'Edit Task' : 'Create New Task' }}</h2>
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="task-form">
+  <div>
+    <label for="title">Title</label>
+    <input id="title" formControlName="title" type="text" />
+    <div *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
+      <small class="error">Title is required.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="description">Description</label>
+    <textarea id="description" formControlName="description"></textarea>
+  </div>
+
+  <div>
+    <label for="status">Status</label>
+    <select id="status" formControlName="status">
+      <option *ngFor="let status of statuses" [value]="status">{{ status }}</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="dueDate">Due Date</label>
+    <input id="dueDate" formControlName="dueDate" type="date" />
+    <div *ngIf="taskForm.get('dueDate')?.invalid && taskForm.get('dueDate')?.touched">
+      <small class="error">Due date is required.</small>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" [disabled]="taskForm.invalid">
+      {{ taskToEdit ? 'Update Task' : 'Add Task' }}
+    </button>
+    <button type="button" (click)="cancelEdit()">Cancel</button>
+  </div>
+</form>
+</div>
+
+
+<!-- task-form.component.html -->
+<form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+  <!-- title, description, status dropdown, due date inputs with validation -->
+  <!-- ...see prior examples for full markup -->
+</form>

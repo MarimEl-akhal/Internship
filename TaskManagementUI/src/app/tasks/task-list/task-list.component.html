@@ -1,0 +1,33 @@
+<div class="task-list-container">
+  <div class="filters">
+    <label>Status:
+      <select (change)="onFilterChange($event)">
+        <option value="All">All</option>
+        <option *ngFor="let status of taskStatuses" [value]="status">{{ status }}</option>
+      </select>
+    </label>
+
+    <label>Search:
+      <input type="text" (input)="onSearchChange($event)" placeholder="Search by title" />
+    </label>
+  </div>
+
+  <div class="task-cards">
+    <div *ngFor="let task of filteredTasks" class="task-card" [ngClass]="task.status.toLowerCase().replace(' ', '-')">
+      <h3>{{ task.title }}</h3>
+      <p>{{ task.description }}</p>
+      <p>Status: <strong>{{ task.status }}</strong></p>
+      <p>Due: {{ task.dueDate | date }}</p>
+
+      <button (click)="deleteTask(task.id)">Delete</button>
+    </div>
+  </div>
+
+  <div class="pagination">
+    <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">Prev</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">Next</button>
+  </div>
+
+  <a routerLink="/tasks/new">Create New Task</a>
+</div>
